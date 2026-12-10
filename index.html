@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jelly Slime 3D Kit — CC0 1.0 Interactive 3D Asset Showroom</title>
+  <meta name="description" content="9 stylized translucent 3D Jelly Slime classes (1 universal closed-manifold body + 7 low-poly arcane & crystal accessories). Free CC0 1.0 download in GLB, FBX & Blender formats." />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1a1d23;
+      --muted: #5f6775;
+      --border: #e5e8ef;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --badge-green-bg: #ecfdf5;
+      --badge-green-fg: #047857;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-cc0 { background: var(--badge-green-bg); color: var(--badge-green-fg); }
+    .badge-poly { background: var(--primary-soft); color: var(--primary); }
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+    .btn:hover { border-color: #cbd5e1; background: #f8fafc; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    /* Main 3D Stage Card */
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      background: radial-gradient(circle at 50% 42%, #f4f7fb 0%, #e1e8f2 100%);
+      touch-action: none;
+    }
+    @media (max-width: 768px) {
+      .viewport-wrap { height: 390px; }
+      .brand h1 { font-size: 19px; }
+    }
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #canvas3d:active { cursor: grabbing; }
+
+    .hud-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 8px;
+    }
+    .info-pill {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 13px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      max-width: 380px;
+    }
+    .info-pill .title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .info-pill .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .dl-mini-bar {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+    }
+    .loading-banner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(247, 248, 250, 0.72);
+      backdrop-filter: blur(4px);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      z-index: 5;
+      transition: opacity 0.25s ease;
+    }
+    .loading-banner.hidden { opacity: 0; pointer-events: none; }
+
+    /* Controls Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tool-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { border-color: #cbd5e1; background: #f1f5f9; }
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #60a5fa;
+    }
+
+    /* Character Selector Grid */
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .char-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .char-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+    .char-card.active {
+      border-color: var(--primary);
+      background: #f8fbff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .char-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+    .char-name {
+      font-size: 14px;
+      font-weight: 700;
+      flex: 1;
+    }
+    .char-scale {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+    .char-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .char-links {
+      display: flex;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+    .char-links a {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .char-links a:hover { text-decoration: underline; }
+
+    /* Modular Download Table + Gallery */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    @media (max-width: 920px) {
+      .grid-2col { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; }
+    td a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      margin-right: 8px;
+    }
+    td a:hover { text-decoration: underline; }
+    .preview-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-stack img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-row">
+          <h1 data-i18n="heroTitle">果冻史莱姆 3D 开源资产包 · Jelly Slime 3D Kit</h1>
+          <span class="badge badge-cc0">CC0 1.0 Public Domain</span>
+          <span class="badge badge-poly">WebGL & Mobile Low-Poly</span>
+        </div>
+        <p class="subtitle" data-i18n="heroSub">
+          1 款通用封闭流形水滴本体（1,216 面）+ 7 件 ≤500 面高透棱晶/悬浮流光配件 = 9 大俯视高辨识度兵种（含 FBX / GLB / Blend / 512px 贴图）
+        </p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnLang" type="button">🌐 EN / 中文</button>
+        <button class="btn" id="btnShare" type="button" data-i18n="btnShare">🔗 复制分享链接</button>
+        <a class="btn" href="https://github.com/wenzhiTeo/jelly-slime-3d-kit" target="_blank" rel="noopener">⭐ GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/wenzhiTeo/jelly-slime-3d-kit/releases/latest/download/jelly-slime-3d-kit-v1.0.0.zip" data-i18n="btnDownloadZip">
+          📦 下载完整包 (.zip)
+        </a>
+      </div>
+    </header>
+
+    <!-- 3D Interactive Showroom -->
+    <section class="stage-card">
+      <div class="viewport-wrap" id="viewportWrap">
+        <div class="loading-banner" id="loadingBanner">Loading 3D Jelly Slimes (0 / 9)...</div>
+        <div class="hud-overlay-top">
+          <div class="info-pill">
+            <div class="title" id="hudTitle">🌟 全 9 兵种同台总览 (All 9 Classes Lineup)</div>
+            <div class="meta" id="hudMeta">拖拽旋转 360° · 双指/滚轮缩放 · 点击任意史莱姆或下方卡片可单独检视</div>
+          </div>
+          <div class="dl-mini-bar" id="soloDlBar" style="display:none;">
+            <a class="btn btn-sm btn-primary" id="btnSoloGlb" href="#" download>⬇️ 下载该兵种 .GLB</a>
+            <button class="btn btn-sm" id="btnBackAll" type="button">🌟 返回全员同台</button>
+          </div>
+        </div>
+        <canvas id="canvas3d"></canvas>
+      </div>
+
+      <div class="toolbar">
+        <div class="tool-group">
+          <span class="tool-label" data-i18n="lblCam">视角</span>
+          <button class="chip active" data-cam="game" type="button" data-i18n="camGame">🎮 3/4 游戏视角</button>
+          <button class="chip" data-cam="top" type="button" data-i18n="camTop">⬇️ 90° 正俯视</button>
+          <button class="chip" data-cam="front" type="button" data-i18n="camFront">👀 正面特写</button>
+          <button class="chip" id="btnAutoRot" type="button" data-i18n="camSpin">🔄 自动旋转</button>
+        </div>
+
+        <div class="tool-group">
+          <span class="tool-label" data-i18n="lblDemo">实机交互</span>
+          <button class="chip active" id="btnBounce" type="button" data-i18n="demoBounce">🫧 Q弹与公转</button>
+          <button class="chip" id="btnGem" type="button" data-i18n="demoGem">💎 肚内藏宝石</button>
+          <button class="chip" id="btnArmor" type="button" data-i18n="demoArmor">🧊 重甲破甲对比</button>
+        </div>
+
+        <div class="tool-group">
+          <span class="tool-label" data-i18n="lblExpr">眼神 BlendShape</span>
+          <button class="chip active" data-expr="default" type="button" data-i18n="exprDef">😐 默认</button>
+          <button class="chip" data-expr="fierce" type="button">😠 Fierce</button>
+          <button class="chip" data-expr="alert" type="button">❗ Alert</button>
+          <button class="chip" data-expr="happy" type="button">😆 Happy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Character Cards -->
+    <div class="section-title">
+      <span data-i18n="secCast">🧩 点击切换单兵种 3D 检视与单文件下载</span>
+    </div>
+    <div class="char-grid" id="charGrid"></div>
+
+    <!-- Modular FBX / GLB Table & Previews -->
+    <div class="grid-2col">
+      <div class="panel">
+        <h3 data-i18n="secModular">🛠️ 模块化网格与贴图直链（FBX / GLB / Blend）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Tris</th>
+              <th>Pivot / Spec</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>slime_base</strong> (9 兵种通用水滴体)</td>
+              <td>1,216 body (1,544)</td>
+              <td>Bottom `(0,0,0)` · `H=0.75m` · 3 BlendShapes</td>
+              <td>
+                <a href="models/glb/modular/slime_base.glb" download>.glb</a>
+                <a href="models/fbx/slime_base.fbx" download>.fbx</a>
+                <a href="models/fbx/tex_slime_face.png" download>tex</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>acc_wings</strong> (飞毛腿三羽宽翼)</td>
+              <td>360 / 500</td>
+              <td>Mount `(0, 0.43, 0)`</td>
+              <td>
+                <a href="models/glb/modular/acc_wings.glb" download>.glb</a>
+                <a href="models/fbx/acc_wings.fbx" download>.fbx</a>
+                <a href="models/fbx/tex_wings.png" download>tex</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>acc_blink_ring</strong> (闪现双轨星环)</td>
+              <td>296 / 500</td>
+              <td>Mount `(0, 0.33, 0)` · Spin `+Y`</td>
+              <td>
+                <a href="models/glb/modular/acc_blink_ring.glb" download>.glb</a>
+                <a href="models/fbx/acc_blink_ring.fbx" download>.fbx</a>
+                <a href="models/fbx/tex_blink_ring.png" download>tex</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>acc_magic_shield</strong> (高透魔法弧盾)</td>
+              <td>296 / 500</td>
+              <td>Mount `(0, 0.72, 0)`</td>
+              <td>
+                <a href="models/glb/modular/acc_magic_shield.glb" download>.glb</a>
+                <a href="models/fbx/acc_magic_shield.fbx" download>.fbx</a>
+                <a href="models/fbx/tex_magic_shield.png" download>tex</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>acc_mini_satellite</strong> (伴星分身+彗尾)</td>
+              <td>392 / 500</td>
+              <td>Mount `(0, 0, 0)` · Orbit `+Y`</td>
+              <td>
+                <a href="models/glb/modular/acc_mini_satellite.glb" download>.glb</a>
+                <a href="models/fbx/acc_mini_satellite.fbx" download>.fbx</a>
+                <a href="models/fbx/tex_mini_satellite.png" download>tex</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>acc_crystal_cube</strong> (可破甲封冻棱晶块)</td>
+              <td>108 / 500</td>
+              <td>Mount `(0, 0, 0)` · Armor Break</td>
+              <td>
+                <a href="models/glb/modular/acc_crystal_cube.glb" download>.glb</a>
+                <a href="models/fbx/acc_crystal_cube.fbx" download>.fbx</a>
+                <a href="models/fbx/tex_crystal_cube.png" download>tex</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>acc_flag</strong> (金星光环能量战旗)</td>
+              <td>292 / 500</td>
+              <td>Mount `(0, 0.73, 0)`</td>
+              <td>
+                <a href="models/glb/modular/acc_flag.glb" download>.glb</a>
+                <a href="models/fbx/acc_flag.fbx" download>.fbx</a>
+                <a href="models/fbx/tex_flag.png" download>tex</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>acc_crown</strong> (主宰光环金冠+青钻)</td>
+              <td>390 / 500</td>
+              <td>Mount `(0, 0.71, 0)`</td>
+              <td>
+                <a href="models/glb/modular/acc_crown.glb" download>.glb</a>
+                <a href="models/fbx/acc_crown.fbx" download>.fbx</a>
+                <a href="models/fbx/tex_crown.png" download>tex</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Blender 5.x Editable Sources</strong></td>
+              <td>All Meshes</td>
+              <td>Procedural clean `.blend`</td>
+              <td>
+                <a href="models/blend/slime_bodies_source.blend" download>bodies.blend</a>
+                <a href="models/blend/slime_accessories_source.blend" download>accessories.blend</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="secGallery">📸 Blender 渲染质检图（3/4 与 90° 俯视）</h3>
+        <div class="preview-stack">
+          <img src="previews/preview_all_9_3d_topdown.png" alt="90-degree Top-Down Readability" loading="lazy" />
+          <img src="previews/preview_pounce_engulf_demo.png" alt="Mouthless Pounce & Engulf Sequence" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Created for <strong>Maze Interceptor（迷宫拦截者）</strong> by <a href="https://github.com/wenzhiTeo" target="_blank" rel="noopener">@wenzhiTeo</a> ·
+      3D Assets released under <a href="LICENSE" target="_blank">CC0 1.0 Public Domain</a> · Generator Scripts under MIT.
+    </footer>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    const CAST = [
+      { id: "01_thief",     zh: "01 普通盗贼", en: "01 Thief",     scale: "0.96x", color: "#3ee8a8", accFbx: "slime_base.fbx",     pos: [-3.65, -2.05], fierce: 0.00, descZh: "翡翠薄荷纯净水滴本体（标准基础怪）", descEn: "Pure emerald mint-green droplet base" },
+      { id: "02_sprinter",  zh: "02 飞毛腿",   en: "02 Sprinter",  scale: "0.88x", color: "#9cf842", accFbx: "acc_wings.fbx",      pos: [-1.85, -2.05], fierce: 0.00, descZh: "54° 倾转银环风晶 + 舒展三羽流光宽翼", descEn: "Silver-ring wind crystals & fanned 3-feather wings" },
+      { id: "03_blinker",   zh: "03 闪现贼",   en: "03 Blinker",   scale: "0.90x", color: "#80ecff", accFbx: "acc_blink_ring.fbx", pos: [ 0.00, -2.05], fierce: 0.00, descZh: "高透星界冰青果冻 + 倾斜双轨传送星环", descEn: "High-transparency ice-cyan + tilted Saturn star-ring" },
+      { id: "04_shield",    zh: "04 盾卫",     en: "04 Shield",    scale: "1.05x", color: "#44c8ff", accFbx: "acc_magic_shield.fbx",pos:[ 1.90, -2.05], fierce: 0.30, descZh: "头顶悬浮菱晶 + 中心高透明 140° 魔法弧盾", descEn: "Floating crown crystal + clear-center 140° barrier" },
+      { id: "05_splitter",  zh: "05 分裂贼",   en: "05 Splitter",  scale: "1.00x", color: "#2b6eff", accFbx: "acc_mini_satellite.fbx",pos:[3.70,-2.05], fierce: 0.00, descZh: "深宝蓝母体 + 右上公转迷你分身伴星与彗尾", descEn: "Cobalt mother + orbiting baby twin & comet arc" },
+      { id: "06_tank",      zh: "06 重甲",     en: "06 Tank",      scale: "1.16x", color: "#ff8524", accFbx: "acc_crystal_cube.fbx",pos:[-2.85,  1.45], fierce: 0.78, descZh: "日落杏橘果冻 + 可击碎 45° 倒角封冻棱晶块", descEn: "Sunset-tangerine slime in shatterable 45° crystal cube" },
+      { id: "07_commander", zh: "07 指挥官",   en: "07 Commander", scale: "1.15x", color: "#ff82c4", accFbx: "acc_flag.fbx",       pos: [-0.98,  1.45], fierce: 0.25, descZh: "悬浮香槟金光环 + 四角星尖塔与半透明能量旗", descEn: "Floating gold star-halo & translucent energy banner" },
+      { id: "08_boss",      zh: "08 头目",     en: "08 Boss",      scale: "1.56x", color: "#7c2eff", accFbx: "acc_crown.fbx",      pos: [ 1.05,  1.45], fierce: 0.90, descZh: "皇家暗夜紫晶巨型本体 + 主宰光环金冠与八角青钻", descEn: "Royal amethyst giant + gold crown & 8-cut cyan diamond" },
+      { id: "09_mini",      zh: "09 小贼",     en: "09 Mini",      scale: "0.56x", color: "#8ae6ff", accFbx: "slime_base.fbx",     pos: [ 3.05,  1.45], fierce: 0.00, descZh: "0.56x 超迷你婴儿蓝纯净水滴（分裂/召唤产物）", descEn: "0.56x tiny pastel baby-blue droplet minion" }
+    ];
+
+    const I18N = {
+      zh: {
+        heroTitle: "果冻史莱姆 3D 开源资产包 · Jelly Slime 3D Kit",
+        heroSub: "1 款通用封闭流形水滴本体（1,216 面）+ 7 件 ≤500 面高透棱晶/悬浮流光配件 = 9 大俯视高辨识度兵种（含 FBX / GLB / Blend / 512px 贴图）",
+        btnShare: "🔗 复制分享链接",
+        btnCopied: "✅ 链接已复制",
+        btnDownloadZip: "📦 下载完整包 (.zip)",
+        lblCam: "视角",
+        camGame: "🎮 3/4 游戏视角",
+        camTop: "⬇️ 90° 正俯视",
+        camFront: "👀 正面特写",
+        camSpin: "🔄 自动旋转",
+        lblDemo: "实机交互",
+        demoBounce: "🫧 Q弹与公转",
+        demoGem: "💎 肚内藏宝石",
+        demoArmor: "🧊 重甲破甲对比",
+        lblExpr: "眼神 BlendShape",
+        exprDef: "😐 默认",
+        secCast: "🧩 点击切换单兵种 3D 检视与单文件下载",
+        secModular: "🛠️ 模块化网格与贴图直链（FBX / GLB / Blend）",
+        secGallery: "📸 Blender 渲染质检图（90° 俯视与无嘴吞噬）",
+        allTitle: "🌟 全 9 兵种同台总览 (All 9 Classes Lineup)",
+        allMeta: "拖拽旋转 360° · 双指/滚轮缩放 · 点击任意 3D 史莱姆或下方卡片可单独放大检视"
+      },
+      en: {
+        heroTitle: "Jelly Slime 3D Kit — Arcane & Crystal Slimes",
+        heroSub: "1 universal watertight manifold body (1,216 tris) + 7 <=500-tri crystal/arcane accessories = 9 top-down readable classes (FBX / GLB / Blend / 512px PNGs)",
+        btnShare: "🔗 Copy Share Link",
+        btnCopied: "✅ Link Copied!",
+        btnDownloadZip: "📦 Download Full Pack (.zip)",
+        lblCam: "Camera",
+        camGame: "🎮 3/4 Game View",
+        camTop: "⬇️ 90° Top-Down",
+        camFront: "👀 Front Close-Up",
+        camSpin: "🔄 Auto-Rotate",
+        lblDemo: "Live Mechanics",
+        demoBounce: "🫧 Bounce & Orbit",
+        demoGem: "💎 Belly Gem",
+        demoArmor: "🧊 Break Tank Cube",
+        lblExpr: "Eye BlendShape",
+        exprDef: "😐 Default",
+        secCast: "🧩 Click Any Class to Inspect Solo & Download",
+        secModular: "🛠️ Modular Meshes & Unlit 512px Textures (FBX / GLB / Blend)",
+        secGallery: "📸 Blender Orthographic QA Renders (90° Top & Pounce-Engulf)",
+        allTitle: "🌟 All 9 Classes Lineup",
+        allMeta: "Drag to orbit 360° · Scroll/pinch to zoom · Tap any 3D slime or card below to inspect solo"
+      }
+    };
+
+    let lang = "zh";
+    let selectedId = "all";
+    let bounceOn = true;
+    let gemOn = false;
+    let armorBroken = false;
+    let exprMode = "default";
+
+    const canvas = document.getElementById("canvas3d");
+    const wrap = document.getElementById("viewportWrap");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.45;
+
+    const camera = new THREE.PerspectiveCamera(34, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+    camera.position.set(0, 6.2, 9.6);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.set(0, 0.45, -0.2);
+    controls.minDistance = 1.4;
+    controls.maxDistance = 24;
+    controls.maxPolarAngle = Math.PI * 0.52;
+
+    // Bright clean studio lighting
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xdbeafe, 1.35));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
+    keyLight.position.set(4.5, 8.0, 6.0);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xe0f2fe, 0.95);
+    rimLight.position.set(-4.0, 5.0, -6.5);
+    scene.add(rimLight);
+
+    // Subtle circular ground podium grid
+    const grid = new THREE.PolarGridHelper(6.2, 16, 6, 64, 0xcbd5e1, 0xe2e8f0);
+    grid.position.y = -0.005;
+    scene.add(grid);
+
+    // Shared cyan brilliant gem geometry for "Belly Gem" toggle
+    const gemGeo = new THREE.OctahedronGeometry(0.145, 0);
+    gemGeo.scale(1.0, 1.25, 1.0);
+    const gemMat = new THREE.MeshStandardMaterial({
+      color: 0x38f6ff,
+      emissive: 0x00d8ff,
+      emissiveIntensity: 0.75,
+      roughness: 0.08,
+      metalness: 0.15
+    });
+
+    // Soft contact shadow texture
+    const shCanvas = document.createElement("canvas");
+    shCanvas.width = shCanvas.height = 64;
+    const sctx = shCanvas.getContext("2d");
+    const grad = sctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+    grad.addColorStop(0, "rgba(15, 23, 42, 0.22)");
+    grad.addColorStop(1, "rgba(15, 23, 42, 0.0)");
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, 64, 64);
+    const shadowTex = new THREE.CanvasTexture(shCanvas);
+    const shadowGeo = new THREE.PlaneGeometry(1.18, 1.18);
+    shadowGeo.rotateX(-Math.PI / 2);
+    const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+
+    const entries = new Map();
+    const loader = new GLTFLoader();
+    const loadingBanner = document.getElementById("loadingBanner");
+    let loadedCount = 0;
+
+    function configureTransparentSorting(root) {
+      root.traverse((o) => {
+        if (!o.isMesh || !o.material) return;
+        const n = o.name;
+        const m = o.material;
+        if (n.startsWith("Slime_Core")) {
+          o.renderOrder = 1;
+          m.transparent = true;
+          m.depthWrite = false;
+        } else if (n.startsWith("Slime_Body")) {
+          o.renderOrder = 2;
+          m.transparent = true;
+          m.depthWrite = false;
+          m.side = THREE.FrontSide;
+        } else if (n.startsWith("Slime_Eye")) {
+          o.renderOrder = 3;
+          m.transparent = false;
+          m.depthWrite = true;
+        } else if (m.transparent) {
+          // Outer crystal cube shell, magic shield barrier, halo, energy banner, wing blades, orbit trail
+          o.renderOrder = 4;
+          m.depthWrite = false;
+        } else {
+          o.renderOrder = 3;
+        }
+      });
+    }
+
+    await Promise.all(CAST.map(async (spec, idx) => {
+      const gltf = await loader.loadAsync(`models/glb/characters/${spec.id}.glb`);
+      const holder = new THREE.Group();
+      holder.position.set(spec.pos[0], 0, spec.pos[1]);
+
+      const modelRoot = gltf.scene.children[0] || gltf.scene;
+      configureTransparentSorting(modelRoot);
+      const baseScale = modelRoot.scale.clone();
+
+      const shadow = new THREE.Mesh(shadowGeo, shadowMat);
+      shadow.scale.setScalar(baseScale.x);
+      shadow.position.y = 0.002;
+      holder.add(shadow);
+
+      // Belly gem (attached inside modelRoot so it inherits slime scale & bounce!)
+      const bellyGem = new THREE.Mesh(gemGeo, gemMat);
+      bellyGem.position.set(0, 0.35, 0.01);
+      bellyGem.renderOrder = 1;
+      bellyGem.visible = false;
+      modelRoot.add(bellyGem);
+
+      const eyes = [];
+      const accs = {};
+      modelRoot.traverse((o) => {
+        if (o.isMesh && o.morphTargetDictionary && o.name.startsWith("Slime_Eye")) {
+          eyes.push(o);
+        }
+        if (o.name.startsWith("Acc_")) {
+          accs[o.name] = o;
+        }
+      });
+
+      holder.add(modelRoot);
+      scene.add(holder);
+
+      entries.set(spec.id, {
+        spec,
+        idx,
+        holder,
+        modelRoot,
+        baseScale,
+        shadow,
+        bellyGem,
+        eyes,
+        accs
+      });
+
+      loadedCount++;
+      loadingBanner.textContent = `Loading 3D Jelly Slimes (${loadedCount} / ${CAST.length})...`;
+    }));
+    loadingBanner.classList.add("hidden");
+
+    // Build character selector cards
+    const charGrid = document.getElementById("charGrid");
+    function renderCards() {
+      charGrid.innerHTML = "";
+      // First card: All 9 Lineup
+      const allCard = document.createElement("div");
+      allCard.className = `char-card ${selectedId === "all" ? "active" : ""}`;
+      allCard.innerHTML = `
+        <div class="char-head">
+          <span class="swatch" style="background: conic-gradient(#3ee8a8, #44c8ff, #ff8524, #7c2eff, #3ee8a8)"></span>
+          <span class="char-name">${lang === "zh" ? "🌟 全 9 兵种同台" : "🌟 All 9 Lineup"}</span>
+          <span class="char-scale">9 Classes</span>
+        </div>
+        <div class="char-desc">${lang === "zh" ? "双排错位同台对比体型、配色与俯视轮廓" : "Compare all 9 classes, scales & silhouettes side-by-side"}</div>
+        <div class="char-links">
+          <a href="https://github.com/wenzhiTeo/jelly-slime-3d-kit/releases/latest/download/jelly-slime-3d-kit-v1.0.0.zip" onclick="event.stopPropagation()">📦 Full .ZIP</a>
+        </div>
+      `;
+      allCard.addEventListener("click", () => selectCharacter("all"));
+      charGrid.appendChild(allCard);
+
+      for (const spec of CAST) {
+        const card = document.createElement("div");
+        card.className = `char-card ${selectedId === spec.id ? "active" : ""}`;
+        card.innerHTML = `
+          <div class="char-head">
+            <span class="swatch" style="background:${spec.color}"></span>
+            <span class="char-name">${lang === "zh" ? spec.zh : spec.en}</span>
+            <span class="char-scale">${spec.scale}</span>
+          </div>
+          <div class="char-desc">${lang === "zh" ? spec.descZh : spec.descEn}</div>
+          <div class="char-links">
+            <a href="models/glb/characters/${spec.id}.glb" download onclick="event.stopPropagation()">⬇️ .GLB</a>
+            <a href="models/fbx/${spec.accFbx}" download onclick="event.stopPropagation()">⬇️ ${spec.accFbx}</a>
+          </div>
+        `;
+        card.addEventListener("click", () => selectCharacter(spec.id));
+        charGrid.appendChild(card);
+      }
+    }
+
+    // Smooth camera transition state
+    let camAnim = null;
+    function flyCamera(targetPos, lookAtPos) {
+      camAnim = {
+        fromPos: camera.position.clone(),
+        toPos: targetPos.clone(),
+        fromTarget: controls.target.clone(),
+        toTarget: lookAtPos.clone(),
+        t: 0
+      };
+    }
+
+    function applyCameraPreset(preset) {
+      document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b.dataset.cam === preset));
+      if (selectedId === "all") {
+        const look = new THREE.Vector3(0, 0.42, -0.25);
+        if (preset === "top") flyCamera(new THREE.Vector3(0, 14.2, 0.01), look);
+        else if (preset === "front") flyCamera(new THREE.Vector3(0, 1.35, 11.4), look);
+        else flyCamera(new THREE.Vector3(0, 6.2, 9.6), look);
+      } else {
+        const e = entries.get(selectedId);
+        const h = 0.44 * e.baseScale.y;
+        const dist = Math.max(2.15, 2.35 * e.baseScale.y);
+        const look = new THREE.Vector3(0, h, 0);
+        if (preset === "top") flyCamera(new THREE.Vector3(0, dist * 1.65, 0.01), look);
+        else if (preset === "front") flyCamera(new THREE.Vector3(0, h + 0.08, dist * 1.12), look);
+        else flyCamera(new THREE.Vector3(dist * 0.62, h + dist * 0.62, dist * 0.98), look);
+      }
+    }
+
+    function updateHud() {
+      const hudTitle = document.getElementById("hudTitle");
+      const hudMeta = document.getElementById("hudMeta");
+      const soloBar = document.getElementById("soloDlBar");
+      const btnSoloGlb = document.getElementById("btnSoloGlb");
+      if (selectedId === "all") {
+        hudTitle.textContent = I18N[lang].allTitle;
+        hudMeta.textContent = I18N[lang].allMeta;
+        soloBar.style.display = "none";
+      } else {
+        const s = entries.get(selectedId).spec;
+        hudTitle.textContent = `${lang === "zh" ? s.zh : s.en} (${s.scale})`;
+        hudMeta.textContent = lang === "zh" ? s.descZh : s.descEn;
+        soloBar.style.display = "flex";
+        btnSoloGlb.href = `models/glb/characters/${s.id}.glb`;
+        btnSoloGlb.textContent = lang === "zh" ? `⬇️ 下载 ${s.id}.glb` : `⬇️ Download ${s.id}.glb`;
+      }
+      document.getElementById("btnBackAll").textContent = lang === "zh" ? "🌟 返回全员同台" : "🌟 All 9 Lineup";
+    }
+
+    function selectCharacter(id) {
+      selectedId = id;
+      for (const [cid, e] of entries.entries()) {
+        if (id === "all") {
+          e.holder.visible = true;
+          e.holder.position.set(e.spec.pos[0], 0, e.spec.pos[1]);
+        } else {
+          e.holder.visible = (cid === id);
+          if (cid === id) e.holder.position.set(0, 0, 0);
+        }
+      }
+      grid.visible = true;
+      renderCards();
+      updateHud();
+      const activeCamBtn = document.querySelector("[data-cam].active");
+      applyCameraPreset(activeCamBtn ? activeCamBtn.dataset.cam : "game");
+    }
+
+    function applyExpressions() {
+      for (const e of entries.values()) {
+        for (const eye of e.eyes) {
+          const d = eye.morphTargetDictionary;
+          const inf = eye.morphTargetInfluences;
+          if (!d || !inf) continue;
+          inf[d.EyeFierce] = exprMode === "default" ? e.spec.fierce : (exprMode === "fierce" ? 1.0 : 0.0);
+          inf[d.EyeAlert]  = exprMode === "alert" ? 1.0 : 0.0;
+          inf[d.EyeHappy]  = exprMode === "happy" ? 1.0 : 0.0;
+        }
+      }
+    }
+
+    // Click-to-focus raycasting in All-9 mode
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downXY = null;
+    canvas.addEventListener("pointerdown", (ev) => { downXY = [ev.clientX, ev.clientY]; });
+    canvas.addEventListener("pointerup", (ev) => {
+      if (!downXY || selectedId !== "all") return;
+      if (Math.hypot(ev.clientX - downXY[0], ev.clientY - downXY[1]) > 6) return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      for (const [cid, e] of entries.entries()) {
+        if (raycaster.intersectObject(e.modelRoot, true).length > 0) {
+          selectCharacter(cid);
+          break;
+        }
+      }
+    });
+
+    // Toolbar bindings
+    document.querySelectorAll("[data-cam]").forEach((btn) => {
+      btn.addEventListener("click", () => applyCameraPreset(btn.dataset.cam));
+    });
+    const btnAutoRot = document.getElementById("btnAutoRot");
+    btnAutoRot.addEventListener("click", () => {
+      controls.autoRotate = !controls.autoRotate;
+      controls.autoRotateSpeed = 2.2;
+      btnAutoRot.classList.toggle("active", controls.autoRotate);
+    });
+    const btnBounce = document.getElementById("btnBounce");
+    btnBounce.addEventListener("click", () => {
+      bounceOn = !bounceOn;
+      btnBounce.classList.toggle("active", bounceOn);
+      if (!bounceOn) {
+        for (const e of entries.values()) {
+          e.modelRoot.position.y = 0;
+          e.modelRoot.scale.copy(e.baseScale);
+        }
+      }
+    });
+    const btnGem = document.getElementById("btnGem");
+    btnGem.addEventListener("click", () => {
+      gemOn = !gemOn;
+      btnGem.classList.toggle("active", gemOn);
+      for (const e of entries.values()) e.bellyGem.visible = gemOn;
+    });
+    const btnArmor = document.getElementById("btnArmor");
+    btnArmor.addEventListener("click", () => {
+      armorBroken = !armorBroken;
+      btnArmor.classList.toggle("active", armorBroken);
+      const tank = entries.get("06_tank");
+      if (tank && tank.accs.Acc_crystal_cube) {
+        tank.accs.Acc_crystal_cube.visible = !armorBroken;
+      }
+      if (selectedId !== "all" && selectedId !== "06_tank") {
+        selectCharacter("06_tank");
+      }
+    });
+    document.querySelectorAll("[data-expr]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        exprMode = btn.dataset.expr;
+        document.querySelectorAll("[data-expr]").forEach((b) => b.classList.toggle("active", b === btn));
+        applyExpressions();
+      });
+    });
+    document.getElementById("btnBackAll").addEventListener("click", () => selectCharacter("all"));
+
+    // Language toggle
+    document.getElementById("btnLang").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.dataset.i18n;
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      renderCards();
+      updateHud();
+    });
+
+    // Share link copy
+    const btnShare = document.getElementById("btnShare");
+    btnShare.addEventListener("click", async () => {
+      const url = window.location.href;
+      try { await navigator.clipboard.writeText(url); } catch (_) {}
+      btnShare.textContent = I18N[lang].btnCopied;
+      setTimeout(() => { btnShare.textContent = I18N[lang].btnShare; }, 1800);
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = wrap.clientWidth / wrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+
+    renderCards();
+    updateHud();
+
+    // Animation loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (camAnim) {
+        camAnim.t = Math.min(1, camAnim.t + dt * 3.2);
+        const s = 1 - Math.pow(1 - camAnim.t, 3);
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, s);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, s);
+        if (camAnim.t >= 1) camAnim = null;
+      }
+
+      for (const e of entries.values()) {
+        if (!e.holder.visible) continue;
+        if (bounceOn) {
+          const ph = t * 3.2 + e.idx * 0.75;
+          const wave = Math.sin(ph);
+          const hop = Math.max(0, wave) * 0.055 * e.baseScale.y;
+          const squash = 1 + 0.045 * wave;
+          const stretch = 1 / Math.sqrt(squash);
+          // Armored tank moves heavier before armor breaks
+          const damp = (e.spec.id === "06_tank" && !armorBroken) ? 0.35 : 1.0;
+          e.modelRoot.position.y = hop * damp;
+          e.modelRoot.scale.set(
+            e.baseScale.x * (1 + (stretch - 1) * damp),
+            e.baseScale.y * (1 + (squash - 1) * damp),
+            e.baseScale.z * (1 + (stretch - 1) * damp)
+          );
+
+          // Accessory micro-motions
+          if (e.accs.Acc_mini_satellite) e.accs.Acc_mini_satellite.rotation.y = t * 1.35;
+          if (e.accs.Acc_blink_ring)     e.accs.Acc_blink_ring.rotation.y = -t * 1.5;
+          if (e.accs.Acc_wings)          e.accs.Acc_wings.scale.y = 1 + 0.08 * Math.sin(t * 7.5);
+          if (e.accs.Acc_crown)          e.accs.Acc_crown.position.y = 0.71 + 0.025 * Math.sin(t * 2.6);
+          if (e.accs.Acc_flag)           e.accs.Acc_flag.rotation.y = 0.14 * Math.sin(t * 3.0);
+        }
+        if (gemOn) {
+          e.bellyGem.rotation.y = t * 2.2;
+          e.bellyGem.position.y = 0.34 + 0.025 * Math.sin(t * 3.5 + e.idx);
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
